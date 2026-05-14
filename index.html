@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Winners Group Platform</title>
+    <style>
+        :root {
+            --glass: rgba(255, 255, 255, 0.12);
+            --border: rgba(255, 255, 255, 0.2);
+            --text: #ffffff;
+            --accent: #00f2fe;
+            --danger: #ff4d4d;
+        }
+
+        * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(45deg, #0f0c29, #302b63, #24243e);
+            color: var(--text);
+            overflow: hidden;
+        }
+
+        .container {
+            width: 95%;
+            max-width: 900px;
+            height: 85vh;
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .tabs { display: flex; background: rgba(0, 0, 0, 0.3); }
+
+        .tab-btn {
+            flex: 1;
+            padding: 20px;
+            border: none;
+            background: none;
+            color: rgba(255,255,255,0.6);
+            cursor: pointer;
+            font-size: 1rem;
+            transition: 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+
+        .tab-btn.active {
+            color: var(--text);
+            background: rgba(255, 255, 255, 0.05);
+            border-bottom: 3px solid var(--accent);
+        }
+
+        .content-section {
+            display: none;
+            padding: 30px;
+            overflow-y: auto;
+            height: 100%;
+        }
+
+        .content-section.active { display: block; }
+
+        /* Admin Styles */
+        #admin-lock {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+        }
+
+        .admin-form-card {
+            background: rgba(255,255,255,0.05);
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid var(--border);
+            margin-bottom: 25px;
+        }
+
+        input, select, button {
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            outline: none;
+        }
+
+        input, select {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        button {
+            background: var(--accent);
+            color: #1a1a1a;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+            transition: transform 0.2s;
+        }
+
+        button:active { transform: scale(0.98); }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            font-size: 0.9rem;
+        }
+
+        th { text-align: left; padding: 12px; background: rgba(0,0,0,0.2); }
+        td { padding: 12px; border-bottom: 1px solid var(--border); }
+
+        .hidden { display: none !important; }
+        .remove-btn { color: var(--danger); background: none; font-size: 1.2rem; padding: 0; width: auto; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <nav class="tabs">
+        <button class="tab-btn active" onclick="switchTab('student', event)">Student Portal</button>
+        <button class="tab-btn" onclick="switchTab('admin', event)">Admin Panel</button>
+    </nav>
+
+    <!-- Student Tab -->
+    <div id="student" class="content-section active">
+        <h2>Available Quizzes</h2>
+        <div id="quiz-display-area">
+            <p>No active quizzes. Please check back later.</p>
+        </div>
+    </div>
+
+    <!-- Admin Tab -->
+    <div id="admin" class="content-section">
+        <div id="admin-lock">
+            <h3>Admin Access Required</h3>
+            <input type="password" id="passInput" placeholder="Enter Passcode">
+            <button onclick="checkPass()">Login</button>
+            <p id="error-msg" style="color: var(--danger); font-size: 0.8rem;"></p>
+        </div>
+
+        <div id="admin-content" class="hidden">
+            <h2>Manage Quiz Questions</h2>
+            
+            <div class="admin-form-card">
+                <input type="text" id="qText" placeholder="Enter Question text..." style="width: 100%;">
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <select id="qType" style="flex: 1; min-width: 150px;">
+                        <option value="Multiple Choice">Multiple Choice</option>
+                        <option value="True or False">True or False</option>
+                    </select>
+                    <input type="file" id="qImage" accept="image/*" style="flex: 1; min-width: 150px;">
+                </div>
+                <button onclick="addQuestion()" style="width: 100%; margin-top: 15px;">Add to Quiz</button>
+            </div>
+
+            <h4>Question List</h4>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Type</th>
+                        <th>Question Content</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="questionList">
+                    <!-- Dynamic rows added here -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script src="style.js"></script>
+</body>
+</html>
